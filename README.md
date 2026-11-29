@@ -13,6 +13,34 @@ A Django web app for planning your day: schedule tasks with times and priorities
 |---|---|
 | ![Statistics](docs/screenshots/statistics.png) | ![AI goal breakdown](docs/screenshots/ai.png) |
 
+## 🌐 Live demo
+**[julbla23.pythonanywhere.com](https://julbla23.pythonanywhere.com)**
+
+> Hosted on PythonAnywhere (free tier). First load may take a moment.
+
+## 🛠 Tech stack
+- Python 3.10, Django
+- SQLite
+- Groq API (AI-assisted day planning)
+- Docker (local development)
+- Deployed on PythonAnywhere (WSGI, virtualenv, static files via collectstatic)
+
+## 🔐 Environment variables
+Create a `.env` file in the project root:
+
+| Variable | Description |
+|---|---|
+| `DJANGO_SECRET_KEY` | Django secret key |
+| `DJANGO_DEBUG` | `True` for local development, `False` in production |
+| `GROQ_API_KEY` | API key from console.groq.com |
+
+## 🚀 Deployment
+The app is deployed on PythonAnywhere:
+1. Code cloned from GitHub, dependencies installed in a virtualenv
+2. Secrets stored in a server-side `.env` (never committed)
+3. `migrate` and `collectstatic` run on the server
+4. WSGI file loads `.env` and points to `smart_planner.settings`
+
 ## Features
 
 - **Daily plan**: tasks with a start time, duration, deadline, priority and category, plus a live "current time" line during the day.
@@ -126,9 +154,7 @@ planner/                  # the application
    ```
 4. Open http://localhost:8000 in your browser.
 
-## Planned improvements
 
-- Online deployment
 
 ## Author
 
